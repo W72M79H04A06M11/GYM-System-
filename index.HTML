@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gym System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="side">
+            <h1>Gym System</h1>
+            <p class="muted">Front desk</p>
+            <nav>
+                <button class="nav active" data-view="members">Members</button>
+                <button class="nav" data-view="search">Search by ID</button>
+                <button class="nav" data-view="attendance">Attendance</button>
+                <button class="nav" data-view="subscription">Subscription</button>
+            </nav>
+        </aside>
+
+        <main class="main">
+
+            <!-- Members -->
+            <section class="view" id="view-members">
+                <h2>Members</h2>
+                <p class="muted" id="count"></p>
+                <div class="panel">
+                    <button class="btn primary" id="openAdd">Add member</button>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>ID</th>
+                                <th>Age</th>
+                                <th>Phone</th>
+                                <th>Subscription</th>
+                                <th>Visits</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Search by ID -->
+            <section class="view hidden" id="view-search">
+                <h2>Search by ID</h2>
+                <p class="muted">Find a member using their ID</p>
+                <div class="panel">
+                    <form class="row" id="searchForm">
+                        <input type="number" id="searchID" placeholder="Enter Member ID" required>
+                        <button type="submit" class="btn primary">Search</button>
+                    </form>
+                    <div class="result" id="searchResult"></div>
+                </div>
+            </section>
+
+            <!-- Attendance -->
+            <section class="view hidden" id="view-attendance">
+                <h2>Attendance</h2>
+                <p class="muted">Record a visit for a member</p>
+                <div class="panel">
+                    <form class="row" id="attendanceForm">
+                        <input type="text" id="attendanceName" placeholder="Member name" required>
+                        <button type="submit" class="btn primary">Take attendance</button>
+                    </form>
+                    <div class="result" id="attendanceResult"></div>
+                </div>
+            </section>
+
+            <!-- Subscription -->
+            <section class="view hidden" id="view-subscription">
+                <h2>Subscription</h2>
+                <p class="muted">Check if a membership is active</p>
+                <div class="panel">
+                    <form class="row" id="checkForm">
+                        <input type="text" id="checkName" placeholder="Member name" required>
+                        <input type="date" id="checkDate" required>
+                        <button type="submit" class="btn primary">Check</button>
+                    </form>
+                    <div class="result" id="checkResult"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Add / Edit dialog -->
+    <div class="overlay hidden" id="overlay">
+        <form class="modal" id="memberForm">
+            <h3 id="modalTitle">Add member</h3>
+            <label>Name <input type="text" id="fName" required></label>
+            <label>ID <input type="number" id="fID" required></label>
+            <label>Age <input type="number" id="fAge" required></label>
+            <label>Phone <input type="tel" id="fPhone" required></label>
+            <label>Subscription <input type="text" id="fSub" required></label>
+            <div class="error" id="formError"></div>
+            <div class="row end">
+                <button type="button" class="btn" id="cancel">Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
